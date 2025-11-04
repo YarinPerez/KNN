@@ -1,0 +1,29 @@
+[project]
+name = "text-categorizer"
+version = "0.1.0"
+description = "A text categorization system demonstrating unsupervised clustering and supervised classification."
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "PyYAML",
+    "joblib",
+    "nltk",
+    "sentence-transformers",
+    "matplotlib",
+    "seaborn",
+]
+requires-python = ">=3.8"
+readme = "README.md"
+license = { file = "LICENSE" } # Assuming a LICENSE file exists or will be created
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["text_categorizer*"]

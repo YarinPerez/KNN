@@ -1,0 +1,65 @@
+project:
+  name: "text_categorization"
+  version: "1.0.0"
+  random_seed: 42
+data:
+  input_file: "data/raw/sentences.csv"
+  categories:
+    - "Sports"
+    - "Politics"
+    - "Technology"
+  test_size: 0.2
+  min_sentence_length: 5
+  max_sentence_length: 30
+preprocessing:
+  lowercase: true
+  remove_punctuation: true
+  remove_stopwords: false
+  apply_lemmatization: false
+  stopwords_language: "english"
+vectorization:
+  method: "tfidf"
+  tfidf:
+    max_features: 300
+    ngram_range: [1, 2]
+    min_df: 1
+    max_df: 0.9
+  embeddings:
+    model: "sentence-transformers/all-MiniLM-L6-v2"
+  normalization:
+    method: "standard"
+kmeans:
+  n_clusters: 3
+  n_init: 10
+  max_iter: 300
+  algorithm: "lloyd"
+  cluster_labels:
+    - "D"
+    - "E"
+    - "F"
+knn:
+  n_neighbors: 5
+  metric: "euclidean"
+  weights: "distance"
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "purity"
+  top_n_features: 10
+visualization:
+  plot_format: "png"
+  dpi: 300
+  figsize: [12, 8]
+  dimensionality_reduction: "tsne"
+logging:
+  level: "INFO"
+  format: "% (asctime)s - % (name)s - % (levelname)s - % (message)s"
+  file: "logs/pipeline.log"
+  console: true
+caching:
+  enabled: true
+  cache_dir: "data/cache"
+  invalidate_on_config_change: true

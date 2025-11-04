@@ -1,0 +1,190 @@
+2025-11-04 15:22:21,307 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 15:22:21,307 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 15:22:21,309 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 15:22:21,310 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 15:22:21,310 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 15:22:21,311 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 15:22:21,312 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 15:22:21,313 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 15:22:21,315 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 15:22:21,316 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 15:22:21,322 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 15:22:21,322 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 15:22:22,848 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 15:22:22,849 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 15:22:22,850 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 15:22:23,196 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 15:22:23,441 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 15:22:23,441 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 15:22:23,443 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 15:22:23,443 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 15:22:23,444 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 15:22:23,446 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 15:22:23,466 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 15:22:23,472 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 15:22:23,733 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 15:22:23,733 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 15:24:35,562 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 15:24:47,731 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 15:24:47,732 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 15:24:47,733 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 15:24:47,735 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 15:24:47,735 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 15:24:47,735 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 15:24:47,736 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 15:24:47,737 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 15:24:47,739 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 15:24:47,739 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 15:24:47,743 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 15:24:47,743 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 15:24:49,178 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 15:24:49,179 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 15:24:49,181 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 15:24:49,534 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 15:24:49,779 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 15:24:49,779 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 15:24:49,781 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 15:24:49,782 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 15:24:49,782 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 15:24:49,783 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 15:24:49,801 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 15:24:49,808 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 15:24:50,073 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 15:24:50,073 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 15:28:26,162 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 15:28:26,163 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 15:28:26,165 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 15:28:26,167 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 15:28:26,167 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 15:28:26,168 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 15:28:26,168 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 15:28:26,169 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 15:28:26,174 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 15:28:26,174 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 15:28:26,179 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 15:28:26,179 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 15:28:27,656 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 15:28:27,657 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 15:28:27,659 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 15:28:28,044 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 15:28:28,269 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 15:28:28,269 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 15:28:28,271 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 15:28:28,271 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 15:28:28,272 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 15:28:28,273 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 15:28:28,285 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 15:28:28,293 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 15:28:28,546 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 15:28:28,546 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 16:02:33,017 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 16:02:33,017 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 16:02:33,019 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 16:02:33,021 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 16:02:33,021 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 16:02:33,021 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 16:02:33,022 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 16:02:33,023 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 16:02:33,024 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 16:02:33,025 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 16:02:33,031 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 16:02:33,031 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 16:02:34,397 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 16:02:34,398 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 16:02:34,399 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 16:02:34,730 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 16:02:34,956 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 16:02:34,956 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 16:02:34,958 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 16:02:34,959 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 16:02:34,959 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 16:02:34,961 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 16:02:34,972 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 16:02:34,978 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 16:02:35,221 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 16:02:35,222 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 16:02:35,222 - text_categorizer - ERROR - Failed to generate markdown report: Missing optional dependency 'tabulate'.  Use pip or conda to install tabulate.
+2025-11-04 16:02:50,836 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 16:02:50,837 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 16:02:50,838 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 16:02:50,840 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 16:02:50,840 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 16:02:50,840 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 16:02:50,841 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 16:02:50,842 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 16:02:50,844 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 16:02:50,844 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 16:02:50,850 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 16:02:50,850 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 16:02:52,130 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 16:02:52,131 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 16:02:52,133 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 16:02:52,464 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 16:02:52,701 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 16:02:52,701 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 16:02:52,702 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 16:02:52,703 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 16:02:52,704 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 16:02:52,706 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 16:02:52,717 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 16:02:52,723 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 16:02:52,976 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 16:02:52,976 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 16:02:52,991 - text_categorizer - INFO - Markdown analysis report generated.
+2025-11-04 16:12:29,319 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 16:12:29,319 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 16:12:29,321 - text_categorizer - INFO - Dataset loaded with 30 samples.
+2025-11-04 16:12:29,323 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 16:12:29,323 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 16:12:29,323 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 16:12:29,323 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 16:12:29,324 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 16:12:29,326 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (30, 300)
+2025-11-04 16:12:29,327 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 16:12:29,331 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 16:12:29,331 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 16:12:30,818 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 16:12:30,819 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 16:12:30,821 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.4000
+2025-11-04 16:12:31,167 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 16:12:31,409 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 16:12:31,409 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 16:12:31,410 - text_categorizer - INFO - Test dataset loaded with 15 samples.
+2025-11-04 16:12:31,411 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 16:12:31,412 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (15, 300)
+2025-11-04 16:12:31,415 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 16:12:31,426 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 16:12:31,430 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 0.7333
+2025-11-04 16:12:31,710 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 16:12:31,710 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 16:12:31,718 - text_categorizer - INFO - Markdown analysis report generated.
+2025-11-04 16:31:01,540 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 16:31:01,540 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 16:31:01,549 - text_categorizer - ERROR - Data loading failed: Dataset must contain columns: ['id', 'text', 'label']. Found: ['text', 'label']
+2025-11-04 16:31:30,519 - text_categorizer - INFO - Starting text categorization pipeline...
+2025-11-04 16:31:30,520 - text_categorizer - INFO - Loading dataset from data\raw\sentences.csv...
+2025-11-04 16:31:30,529 - text_categorizer - INFO - Dataset loaded with 300 samples.
+2025-11-04 16:31:30,531 - text_categorizer - INFO - Initial dataset saved to data/processed/initial_dataset.csv
+2025-11-04 16:31:30,531 - text_categorizer - INFO - Starting text preprocessing...
+2025-11-04 16:31:30,532 - text_categorizer - INFO - Text cleaning complete.
+2025-11-04 16:31:30,533 - text_categorizer - INFO - Tokenization complete.
+2025-11-04 16:31:30,535 - text_categorizer - INFO - Preprocessing complete. Processed dataset saved to data/processed/preprocessed_dataset.csv
+2025-11-04 16:31:30,538 - text_categorizer - INFO - TF-IDF vectorization complete. Shape: (300, 300)
+2025-11-04 16:31:30,539 - text_categorizer - INFO - Vector normalization (standard) complete.
+2025-11-04 16:31:30,544 - text_categorizer - INFO - Vectors and vectorization models saved.
+2025-11-04 16:31:30,544 - text_categorizer - INFO - Running K-means clustering with 3 clusters...
+2025-11-04 16:31:32,132 - text_categorizer - INFO - K-means clustering complete. Model and results saved.
+2025-11-04 16:31:32,134 - text_categorizer - INFO - K-means cluster analysis complete. Results saved.
+2025-11-04 16:31:32,136 - text_categorizer - INFO - K-means evaluation complete. Purity: 0.7333
+2025-11-04 16:31:32,678 - text_categorizer - INFO - K-means cluster visualization saved.
+2025-11-04 16:31:32,905 - text_categorizer - INFO - K-means confusion matrix visualization saved.
+2025-11-04 16:31:32,906 - text_categorizer - INFO - Loading test dataset from data\raw\test_sentences.csv...
+2025-11-04 16:31:32,912 - text_categorizer - INFO - Test dataset loaded with 60 samples.
+2025-11-04 16:31:32,913 - text_categorizer - INFO - Test data preprocessing complete.
+2025-11-04 16:31:32,914 - text_categorizer - INFO - Test data vectorization and normalization complete. Shape: (60, 300)
+2025-11-04 16:31:32,917 - text_categorizer - INFO - KNN model trained on original data with true labels. Model saved.
+2025-11-04 16:31:32,928 - text_categorizer - INFO - KNN predictions complete. Test dataset with predictions saved.
+2025-11-04 16:31:32,931 - text_categorizer - INFO - KNN evaluation complete. Accuracy: 1.0000
+2025-11-04 16:31:33,204 - text_categorizer - INFO - KNN confusion matrix visualization saved.
+2025-11-04 16:31:33,205 - text_categorizer - INFO - Text categorization pipeline finished successfully.
+2025-11-04 16:31:33,212 - text_categorizer - INFO - Markdown analysis report generated.

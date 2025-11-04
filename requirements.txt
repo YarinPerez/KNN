@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+PyYAML
+joblib
+nltk
+sentence-transformers
+matplotlib
+seaborn
+pytest

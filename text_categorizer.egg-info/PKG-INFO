@@ -1,0 +1,200 @@
+Metadata-Version: 2.4
+Name: text-categorizer
+Version: 0.1.0
+Summary: A text categorization system demonstrating unsupervised clustering and supervised classification.
+Author-email: Your Name <your.email@example.com>
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: pandas
+Requires-Dist: numpy
+Requires-Dist: scikit-learn
+Requires-Dist: PyYAML
+Requires-Dist: joblib
+Requires-Dist: nltk
+Requires-Dist: sentence-transformers
+Requires-Dist: matplotlib
+Requires-Dist: seaborn
+
+# Text Categorization, Clustering, and Classification System
+
+## Project Overview
+This project implements a text categorization system that demonstrates unsupervised clustering (K-means) and supervised classification (KNN) techniques. It processes text sentences, applies machine learning algorithms, and provides a comparative analysis of clustering versus classification approaches. The system is designed with a modular architecture, robust configuration management, and comprehensive logging.
+
+## Features
+- **Data Pipeline:** Complete pipeline for text preprocessing, vectorization, and normalization.
+- **K-means Clustering:** Unsupervised category discovery with K-means (k=3).
+- **KNN Classification:** Supervised category prediction using KNN.
+- **Comparative Analysis:** Side-by-side performance evaluation of clustering and classification.
+- **Visualization:** Clear visualizations of results, cluster characteristics, and performance metrics.
+- **Configuration Management:** Externalized parameters via YAML files for reproducibility.
+- **Logging & Error Handling:** Robust logging and custom exception hierarchy.
+
+## Installation
+
+### Prerequisites
+- Python 3.8+
+- `uv` for virtual environment management (recommended)
+
+### Setup with `uv`
+1. **Create a virtual environment:**
+   ```bash
+   uv venv
+   ```
+2. **Activate the virtual environment:**
+   For Windows (PowerShell):
+   ```bash
+   .\.venv\Scripts\Activate.ps1
+   ```
+   For Linux/macOS (Bash/Zsh):
+   ```bash
+   source ./.venv/bin/activate
+   ```
+3. **Install core dependencies and the project in editable mode:**
+   ```bash
+   uv pip install -r requirements.txt
+   uv pip install -e .
+   ```
+
+## Usage
+
+### Running the Pipeline
+The main pipeline can be executed via a CLI script.
+```bash
+python scripts/run_pipeline.py --config config/default_config.yaml
+```
+
+## Understanding the Pipeline and Results
+
+This project implements a comprehensive text categorization pipeline that takes raw text data through several stages to perform both unsupervised clustering and supervised classification. The `run_pipeline.py` script orchestrates this entire process, generating various intermediate and final results, culminating in a detailed Markdown analysis report.
+
+### Pipeline Stages:
+1.  **Data Loading:** Loads initial and test datasets from `data/raw/sentences.csv` and `data/raw/test_sentences.csv` respectively. These datasets contain sentences and their corresponding true labels (e.g., Sports, Politics, Technology).
+2.  **Preprocessing:** Cleans, tokenizes, and normalizes the text data. This involves converting text to lowercase, removing punctuation, and optionally removing stopwords and applying lemmatization. The processed data is saved to `data/processed/preprocessed_dataset.csv`.
+3.  **Vectorization:** Converts the preprocessed text into numerical feature vectors using TF-IDF (Term Frequency-Inverse Document Frequency). These vectors represent the textual content in a format suitable for machine learning algorithms. The vectors and related models (e.g., TF-IDF vectorizer, scaler) are saved in the `data/vectors/` directory.
+4.  **K-means Clustering:** Applies the K-means algorithm to group similar sentences into clusters (k=3). This is an unsupervised learning approach to discover inherent categories within the data. The clustering results, including assigned cluster labels, model, and analysis (e.g., top keywords per cluster), are saved in `data/results/`.
+5.  **KNN Classification:** Trains a K-Nearest Neighbors (KNN) classifier on the original dataset (using true labels) and then predicts categories for the test dataset. This is a supervised learning approach. The trained KNN model and predictions for the test set are saved.
+6.  **Evaluation & Visualization:** Calculates various performance metrics for both K-means and KNN (e.g., purity, accuracy, precision, recall, F1-score). It also generates visualizations such as cluster plots and confusion matrices to help understand model performance and cluster characteristics. These are saved in the `results/` directory.
+
+### Key Results Generated:
+*   **Processed Datasets (`data/processed/`):**
+    *   `initial_dataset.csv`: The loaded dataset before any processing.
+    *   `preprocessed_dataset.csv`: The dataset after cleaning, tokenization, and normalization.
+    *   `dataset_with_clusters.csv`: The initial dataset augmented with the assigned K-means cluster labels.
+    *   `test_dataset_with_predictions.csv`: The test dataset with predicted labels from the KNN classifier.
+
+*   **Vectorization Models & Data (`data/vectors/`):**
+    *   `vectors.npy`: The numerical feature vectors generated from the text data.
+    *   `tfidf_vectorizer.pkl`: The fitted TF-IDF vectorizer model (if TF-IDF method is used).
+    *   `scaler.pkl`: The fitted vector scaler model (e.g., StandardScaler).
+    *   `feature_names.json`: A JSON file containing the feature names (e.g., words) used by the TF-IDF vectorizer.
+
+*   **Model Outputs & Metrics (`data/results/`):**
+    *   `kmeans_model.pkl`: The trained K-means clustering model.
+    *   `kmeans_cluster_info.json`: Information about the K-means clusters, including centroids and iteration details.
+    *   `kmeans_cluster_analysis.json`: Detailed analysis of K-means clusters, such as top keywords per cluster.
+    *   `kmeans_metrics.json`: Performance metrics for K-means clustering (e.g., purity).
+    *   `knn_model.pkl`: The trained K-Nearest Neighbors classification model.
+    *   `knn_metrics.json`: Performance metrics for KNN classification (e.g., accuracy, precision, recall, F1-score).
+
+*   **Visualizations (`results/`):**
+    *   `clusters_kmeans_labels.png`: A 2D visualization of the K-means clusters (e.g., using t-SNE for dimensionality reduction).
+    *   `confusion_matrix_kmeans.png`: A confusion matrix showing the alignment between true labels and K-means cluster assignments.
+    *   `confusion_matrix_knn.png`: A confusion matrix showing the performance of the KNN classifier against true labels.
+
+*   **Project Explanation (`docs/project_explanation.md`):**
+    *   A comprehensive Markdown file summarizing the pipeline execution, key findings, metrics, and embedded visualizations.
+
+These outputs collectively provide a comprehensive view of the text categorization process, from raw data to model evaluation and insights.
+
+## Project Structure
+
+```
+text_categorizer/
+├── __init__.py
+├── config.py              # Configuration management
+├── data/
+│   ├── __init__.py
+│   ├── loader.py          # Data loading and validation
+│   └── storage.py         # Data persistence
+├── preprocessing/
+│   ├── __init__.py
+│   ├── cleaner.py         # Text cleaning
+│   ├── tokenizer.py       # Tokenization
+│   └── normalizer.py      # Text normalization
+├── vectorization/
+│   ├── __init__.py
+│   ├── tfidf.py           # TF-IDF vectorizer
+│   ├── embeddings.py      # Sentence embeddings
+│   └── scaler.py          # Vector normalization
+├── models/
+│   ├── __init__.py
+│   ├── kmeans.py          # K-means clustering
+│   └── knn.py             # KNN classification
+├── evaluation/
+│   ├── __init__.py
+│   ├── metrics.py         # Performance metrics
+│   └── analysis.py        # Comparative analysis
+├── visualization/
+│   ├── __init__.py
+│   ├── clusters.py        # Cluster visualization
+│   └── performance.py     # Performance charts
+└── utils/
+    ├── __init__.py
+    ├── logger.py          # Logging utilities
+    └── exceptions.py      # Custom exceptions
+
+scripts/
+├── run_pipeline.py        # CLI interface
+└── generate_report.py     # Report generation
+
+config/
+├── default_config.yaml    # Default parameters
+└── experiment_config.yaml # Custom experiments
+
+data/
+├── raw/                   # Original datasets
+├── processed/             # Preprocessed data
+├── vectors/               # Vectorized data
+└── results/               # Model outputs
+
+logs/                      # Application logs
+tests/                     # Unit and integration tests
+requirements.txt
+README.md
+setup.py
+```
+
+## Deliverables
+
+### Code Deliverables
+1. Data collection and preprocessing module
+2. Vectorization and normalization module
+3. K-means clustering implementation
+4. KNN classification implementation
+5. Evaluation and visualization module
+6. Main execution script or notebook
+
+### Documentation Deliverables
+1. README with setup instructions (this file)
+2. Requirements.txt with dependencies
+3. API documentation for key functions
+4. Results report with findings and insights
+
+### Data Deliverables
+1. Original dataset (30-50 sentences with labels)
+2. Preprocessed dataset
+3. Vectorized dataset
+4. Test dataset for KNN
+5. Results files (metrics, confusion matrices)
+
+### Visualization Deliverables
+1. Cluster visualization (2D/3D scatter plot)
+2. Confusion matrices (K-means vs original, KNN vs K-means)
+3. Feature importance charts
+4. Performance comparison charts
+
+## Development Plan
+Refer to `docs/PLANNING.MD` for the detailed development timeline and milestones.
+
+## Product Requirements
+Refer to `docs/PRD.md` for detailed product requirements and acceptance criteria.
