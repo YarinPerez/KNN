@@ -277,6 +277,8 @@ A purity score of `0.7333` indicates that the clusters identified by K-means sho
 
 To understand this better, compare the t-SNE visualizations:
 
+t-SNE (t-Distributed Stochastic Neighbor Embedding) is a dimensionality reduction technique particularly well-suited for the visualization of high-dimensional datasets. It maps high-dimensional data to a lower-dimensional space (typically 2D or 3D) in such a way that similar data points are modeled by nearby points and dissimilar data points are modeled by distant points with high probability. This makes it excellent for visualizing clusters and the overall structure of complex data, like the TF-IDF vectors of text. In these plots, each point represents a sentence, and its position relative to other points indicates its similarity in the high-dimensional feature space.
+
 *   **t-SNE Visualization: True Labels** (`results/tsne_true_labels.png`)
 
 ![t-SNE Visualization: True Labels](results/tsne_true_labels.png)
@@ -284,9 +286,8 @@ This plot shows sentences colored by their actual categories. Ideally, distinct,
 
 *   **t-SNE Visualization: K-means Clusters** (`results/tsne_kmeans_clusters.png`)
 
-    ![t-SNE Visualization: K-means Clusters](results/tsne_kmeans_clusters.png)
-
-    This plot shows the same sentences, but colored by the clusters K-means identified. The visual differences between this and the "True Labels" plot highlight the discrepancy between the algorithm's discovered clusters and the actual categories.
+![t-SNE Visualization: K-means Clusters](results/tsne_kmeans_clusters.png)
+This plot shows the same sentences, but colored by the clusters K-means identified. The visual differences between this and the "True Labels" plot highlight the discrepancy between the algorithm's discovered clusters and the actual categories.
 
 #### K-means Confusion Matrix Explained
 
@@ -314,9 +315,8 @@ The KNN model achieved perfect scores across all metrics (`1.0000`). This is a s
 
 *   **t-SNE Visualization: KNN Predictions (Test Set)** (`results/tsne_knn_predictions.png`)
 
-    ![t-SNE Visualization: KNN Predictions (Test Set)](results/tsne_knn_predictions.png)
-
-    This plot shows the test sentences colored by the categories predicted by the KNN model. The clear separation of colors in this visualization demonstrates the classifier's effectiveness in distinguishing between the different categories.
+![t-SNE Visualization: KNN Predictions (Test Set)](results/tsne_knn_predictions.png)
+This plot shows the test sentences colored by the categories predicted by the KNN model. The clear separation of colors in this visualization demonstrates the classifier's effectiveness in distinguishing between the different categories.
 
 #### KNN Confusion Matrix Explained
 
@@ -337,3 +337,11 @@ With perfect scores, this matrix would show all values concentrated along the di
 
 **Why the difference in performance?**
 The stark difference in performance highlights the fundamental distinction between unsupervised and supervised learning. K-means, without access to true labels, attempts to find patterns solely based on feature similarity, which in this case, did not perfectly align with the predefined categories. KNN, on the other hand, directly learns from the provided labels, enabling it to build a highly accurate model for classification when such labels are available and representative. This project demonstrates that while unsupervised methods can offer initial insights into data structure, supervised methods generally yield superior performance for well-defined classification tasks with sufficient labeled data.
+
+It is important to note that a perfect accuracy of 1.0000 for the KNN model, while seemingly ideal, can sometimes indicate potential issues such as:
+*   **Overfitting:** The model might have learned the training data too precisely, including noise, which could lead to poor generalization on new, unseen data.
+*   **Data Leakage:** Information from the test set might have inadvertently influenced the training process. This is a common pitfall where data that should only be available during testing is used during training.
+*   **Simple Dataset:** The dataset might be exceptionally simple, with categories that are perfectly separable in the feature space, making the classification task trivial.
+*   **Small Dataset:** With very small datasets, it's statistically easier to achieve perfect scores, potentially by chance or due to specific data splits.
+
+Further investigation, such as using cross-validation, expanding the dataset, or carefully reviewing the data pipeline for any leakage, would be beneficial to confirm the robustness and generalizability of this high accuracy.
