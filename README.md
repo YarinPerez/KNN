@@ -40,11 +40,90 @@ This project implements a text categorization system that demonstrates unsupervi
 
 ## Usage
 
-### Running the Pipeline
-The main pipeline can be executed via a CLI script.
-```bash
-python scripts/run_pipeline.py --config config/default_config.yaml
-```
+### Configuration
+The project uses YAML files for managing configuration parameters, located in the `config/` directory.
+
+*   `config/default_config.yaml`: This file contains the default parameters for the entire pipeline, including settings for data loading, preprocessing, vectorization, model training (K-means and KNN), and evaluation. It serves as a baseline configuration for running the system.
+*   `config/experiment_config.yaml`: This file is intended for custom experiments. Users can modify this file or create new ones to test different parameters or configurations without altering the default settings. When running `run_pipeline.py`, you can specify a different configuration file using the `--config` argument.
+
+#### Configuration Parameters Explained
+
+The `config/default_config.yaml` file centralizes all configurable parameters for the text categorization pipeline. Here's a breakdown of what each section and its parameters control:
+
+##### `project`
+General project settings.
+- `name`: (string) The name of the project.
+- `version`: (string) The version of the project.
+- `random_seed`: (integer) A seed for random number generators to ensure reproducibility of results.
+
+##### `data`
+Settings related to data loading and initial processing.
+- `input_file`: (string) Path to the raw CSV file containing sentences and their true labels.
+- `categories`: (list of strings) A list of expected categories in the dataset (e.g., "Sports", "Politics", "Technology").
+- `test_size`: (float) The proportion of the dataset to be used as the test set for supervised models (e.g., KNN).
+- `min_sentence_length`: (integer) Minimum number of words a sentence must have to be included.
+- `max_sentence_length`: (integer) Maximum number of words a sentence can have to be included.
+
+##### `preprocessing`
+Controls text cleaning and normalization steps.
+- `lowercase`: (boolean) Whether to convert all text to lowercase.
+- `remove_punctuation`: (boolean) Whether to remove punctuation from the text.
+- `remove_stopwords`: (boolean) Whether to remove common stopwords (e.g., "the", "is").
+- `apply_lemmatization`: (boolean) Whether to apply lemmatization (reducing words to their base form).
+- `stopwords_language`: (string) The language for stopwords removal (e.g., "english").
+
+##### `vectorization`
+Defines how text is converted into numerical vectors.
+- `method`: (string) The vectorization method to use (e.g., "tfidf", "embeddings").
+- `tfidf`: Parameters specific to the TF-IDF vectorization method.
+    - `max_features`: (integer) The maximum number of features (words) to consider for TF-IDF.
+    - `ngram_range`: (list of integers) The lower and upper bound for the n-grams to be extracted (e.g., `[1, 2]` for unigrams and bigrams).
+    - `min_df`: (integer/float) When building the vocabulary, ignore terms that have a document frequency strictly lower than the given threshold.
+    - `max_df`: (integer/float) When building the vocabulary, ignore terms that have a document frequency strictly higher than the given threshold.
+- `embeddings`: Parameters specific to sentence embedding methods.
+    - `model`: (string) The pre-trained model to use for generating sentence embeddings.
+- `normalization`:
+    - `method`: (string) The method to normalize vectors (e.g., "standard" for StandardScaler).
+
+##### `kmeans`
+Parameters for the K-means clustering algorithm.
+- `n_clusters`: (integer) The number of clusters to form.
+- `n_init`: (integer) Number of times the K-means algorithm will be run with different centroid seeds.
+- `max_iter`: (integer) Maximum number of iterations of the K-means algorithm for a single run.
+- `algorithm`: (string) The algorithm to use for K-means computation (e.g., "lloyd", "elkan").
+- `cluster_labels`: (list of strings) Custom labels to assign to the clusters for better interpretability.
+
+##### `knn`
+Parameters for the K-Nearest Neighbors classification algorithm.
+- `n_neighbors`: (integer) Number of neighbors to use for classification.
+- `metric`: (string) The distance metric to use (e.g., "euclidean", "cosine").
+- `weights`: (string) Weight function used in prediction (e.g., "uniform", "distance").
+
+##### `evaluation`
+Settings for model evaluation.
+- `metrics`: (list of strings) A list of performance metrics to calculate (e.g., "accuracy", "precision", "recall", "f1_score", "purity").
+- `top_n_features`: (integer) Number of top features/keywords to extract for cluster analysis.
+
+##### `visualization`
+Controls how plots and charts are generated.
+- `plot_format`: (string) The file format for saving plots (e.g., "png", "jpeg").
+- `dpi`: (integer) The resolution of the saved plots in dots per inch.
+- `figsize`: (list of integers) The width and height of the figures in inches.
+- `dimensionality_reduction`: (string) The technique used to reduce dimensions for visualization (e.g., "tsne", "pca").
+
+##### `logging`
+Configures the application's logging behavior.
+- `level`: (string) The minimum logging level to capture (e.g., "INFO", "DEBUG", "WARNING", "ERROR").
+- `format`: (string) The format string for log messages.
+- `file`: (string) The path to the log file.
+- `console`: (boolean) Whether to output log messages to the console.
+
+##### `caching`
+Settings for caching intermediate results to speed up pipeline execution.
+- `enabled`: (boolean) Whether caching is enabled.
+- `cache_dir`: (string) The directory where cached files will be stored.
+- `invalidate_on_config_change`: (boolean) Whether to invalidate the cache if the configuration file changes.
+
 
 ## Understanding the Pipeline and Results
 
@@ -345,3 +424,9 @@ It is important to note that a perfect accuracy of 1.0000 for the KNN model, whi
 *   **Small Dataset:** With very small datasets, it's statistically easier to achieve perfect scores, potentially by chance or due to specific data splits.
 
 Further investigation, such as using cross-validation, expanding the dataset, or carefully reviewing the data pipeline for any leakage, would be beneficial to confirm the robustness and generalizability of this high accuracy.
+
+### Configuration
+The project uses YAML files for managing configuration parameters, located in the `config/` directory.
+
+*   `config/default_config.yaml`: This file contains the default parameters for the entire pipeline, including settings for data loading, preprocessing, vectorization, model training (K-means and KNN), and evaluation. It serves as a baseline configuration for running the system.
+*   `config/experiment_config.yaml`: This file is intended for custom experiments. Users can modify this file or create new ones to test different parameters or configurations without altering the default settings. When running `run_pipeline.py`, you can specify a different configuration file using the `--config` argument.
