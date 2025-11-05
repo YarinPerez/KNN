@@ -168,6 +168,22 @@ This project implements a comprehensive text categorization pipeline that takes 
 
 These outputs collectively provide a comprehensive view of the text categorization process, from raw data to model evaluation and insights.
 
+### Generating Comparative Visualizations
+
+To generate the comparative performance visualizations (trend lines, heatmaps, and bar charts) discussed in the "Data Analysis" section, follow these steps:
+
+1.  **Extract Metrics:** First, extract the performance metrics from the individual analysis reports into a structured JSON file.
+    ```bash
+    uv run python scripts/extract_metrics.py
+    ```
+    This will create `results/extracted_metrics.json`.
+
+2.  **Generate Plots:** Next, run the visualization script to generate the plots based on the extracted metrics.
+    ```bash
+    uv run python scripts/generate_visualizations.py
+    ```
+    This will save `performance_trend_lines.png`, `heatmap_performance.png`, and `side_by_side_bar_charts.png` to the `results/` directory.
+
 ## Project Structure
 
 ```
@@ -207,7 +223,9 @@ text_categorizer/
 
 scripts/
 ├── run_pipeline.py        # CLI interface
-└── generate_report.py     # Report generation
+├── generate_report.py     # Report generation
+├── extract_metrics.py     # Extracts performance metrics from analysis reports
+└── generate_visualizations.py # Generates comparative visualizations from extracted metrics
 
 config/
 ├── default_config.yaml    # Default parameters
