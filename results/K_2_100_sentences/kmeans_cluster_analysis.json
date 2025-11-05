@@ -1,0 +1,45 @@
+{
+  "top_features": {
+    "0": [
+      "analysis provides",
+      "analysis",
+      "data",
+      "critical insights",
+      "critical",
+      "data analysis",
+      "insights",
+      "provides",
+      "provides critical",
+      "insights the"
+    ],
+    "1": [
+      "are",
+      "its",
+      "key",
+      "differences",
+      "key differences",
+      "ongoing",
+      "discussion is",
+      "the discussion",
+      "is ongoing",
+      "could"
+    ],
+    "2": [
+      "impact is",
+      "is still",
+      "the impact",
+      "assessed",
+      "being",
+      "being assessed",
+      "still being",
+      "still",
+      "impact",
+      "systems offer"
+    ]
+  },
+  "cluster_sizes": {
+    "0": 12,
+    "1": 248,
+    "2": 40
+  }
+}

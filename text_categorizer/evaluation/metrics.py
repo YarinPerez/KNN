@@ -1,8 +1,10 @@
+from typing import Dict, List
+
 import numpy as np
 from sklearn import metrics
-from typing import List, Dict
 
 from text_categorizer.utils.exceptions import ModelError
+
 
 def calculate_clustering_purity(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     """
@@ -31,6 +33,7 @@ def calculate_clustering_purity(y_true: np.ndarray, y_pred: np.ndarray) -> float
     # Return purity
     return np.sum(np.amax(contingency_matrix, axis=0)) / np.sum(contingency_matrix)
 
+
 def calculate_metrics(y_true: np.ndarray, y_pred: np.ndarray, metric_names: List[str]) -> Dict[str, float]:
     """
     Calculates various evaluation metrics for classification or clustering.
@@ -53,16 +56,16 @@ def calculate_metrics(y_true: np.ndarray, y_pred: np.ndarray, metric_names: List
 
     results = {}
     for metric_name in metric_names:
-        if metric_name == 'accuracy':
-            results['accuracy'] = metrics.accuracy_score(y_true, y_pred)
-        elif metric_name == 'f1_score':
-            results['f1_score'] = metrics.f1_score(y_true, y_pred, average='weighted')
-        elif metric_name == 'precision':
-            results['precision'] = metrics.precision_score(y_true, y_pred, average='weighted')
-        elif metric_name == 'recall':
-            results['recall'] = metrics.recall_score(y_true, y_pred, average='weighted')
-        elif metric_name == 'purity':
-            results['purity'] = calculate_clustering_purity(y_true, y_pred)
+        if metric_name == "accuracy":
+            results["accuracy"] = metrics.accuracy_score(y_true, y_pred)
+        elif metric_name == "f1_score":
+            results["f1_score"] = metrics.f1_score(y_true, y_pred, average="weighted")
+        elif metric_name == "precision":
+            results["precision"] = metrics.precision_score(y_true, y_pred, average="weighted")
+        elif metric_name == "recall":
+            results["recall"] = metrics.recall_score(y_true, y_pred, average="weighted")
+        elif metric_name == "purity":
+            results["purity"] = calculate_clustering_purity(y_true, y_pred)
         else:
             raise ModelError(f"Unsupported metric: {metric_name}")
     return results

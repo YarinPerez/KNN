@@ -1,5 +1,7 @@
 from typing import List
+
 from text_categorizer.utils.exceptions import PreprocessingError
+
 
 def tokenize_text(text: str) -> List[str]:
     """

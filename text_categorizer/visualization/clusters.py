@@ -1,12 +1,16 @@
+from typing import Any, Dict, Optional
+
 import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
-from typing import List, Dict, Any, Optional
 
 from text_categorizer.utils.exceptions import ModelError
 
-def plot_clusters(vectors: np.ndarray, labels: np.ndarray, method: str = 'tsne', config: Optional[Dict[str, Any]] = None) -> plt.Figure:
+
+def plot_clusters(
+    vectors: np.ndarray, labels: np.ndarray, method: str = "tsne", config: Optional[Dict[str, Any]] = None
+) -> plt.Figure:
     """
     Visualizes clusters in 2D space using dimensionality reduction.
 
@@ -36,10 +40,12 @@ def plot_clusters(vectors: np.ndarray, labels: np.ndarray, method: str = 'tsne',
     dpi = config.get("dpi", 300)
 
     # Perform dimensionality reduction
-    if method == 'pca':
+    if method == "pca":
         reducer = PCA(n_components=2, random_state=config.get("random_state", 42))
-    elif method == 'tsne':
-        reducer = TSNE(n_components=2, random_state=config.get("random_state", 42), perplexity=min(5, vectors.shape[0] - 1)) # perplexity must be less than n_samples
+    elif method == "tsne":
+        reducer = TSNE(
+            n_components=2, random_state=config.get("random_state", 42), perplexity=min(5, vectors.shape[0] - 1)
+        )  # perplexity must be less than n_samples
     else:
         raise ModelError(f"Unsupported dimensionality reduction method: {method}. Choose 'pca' or 'tsne'.")
 
@@ -52,12 +58,12 @@ def plot_clusters(vectors: np.ndarray, labels: np.ndarray, method: str = 'tsne',
     fig, ax = plt.subplots(figsize=figsize, dpi=dpi)
     unique_labels = np.unique(labels)
     for label in unique_labels:
-        mask = (labels == label)
-        ax.scatter(reduced_vectors[mask, 0], reduced_vectors[mask, 1], label=f'Cluster {label}', alpha=0.7)
+        mask = labels == label
+        ax.scatter(reduced_vectors[mask, 0], reduced_vectors[mask, 1], label=f"Cluster {label}", alpha=0.7)
 
-    ax.set_title(f'Cluster Visualization ({method.upper()})')
-    ax.set_xlabel(f'{method.upper()} Component 1')
-    ax.set_ylabel(f'{method.upper()} Component 2')
+    ax.set_title(f"Cluster Visualization ({method.upper()})")
+    ax.set_xlabel(f"{method.upper()} Component 1")
+    ax.set_ylabel(f"{method.upper()} Component 2")
     ax.legend()
     ax.grid(True)
 

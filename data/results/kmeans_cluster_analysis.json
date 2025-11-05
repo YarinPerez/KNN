@@ -1,45 +1,45 @@
 {
   "top_features": {
     "0": [
-      "were released",
-      "software updates",
-      "software",
-      "released",
-      "released sentence",
-      "new software",
-      "updates",
+      "were introduced",
+      "features",
       "were",
-      "updates were",
-      "new"
+      "software features",
+      "software",
+      "introduced for",
+      "new software",
+      "introduced",
+      "features were",
+      "for with"
     ],
     "1": [
-      "sports",
-      "for sports",
-      "is",
       "in",
-      "are",
-      "technology",
-      "for technology",
-      "he scored",
-      "goal in",
-      "he"
+      "in with",
+      "15",
+      "instance 15",
+      "government",
+      "regarding with",
+      "regarding",
+      "the government",
+      "policies regarding",
+      "policies"
     ],
     "2": [
-      "for politics",
-      "politics",
-      "year sentence",
-      "year",
-      "held",
-      "next year",
-      "held next",
-      "next",
-      "will",
-      "will be"
+      "of with",
+      "of",
+      "on",
+      "the issue",
+      "shifted on",
+      "public",
+      "public opinion",
+      "shifted",
+      "opinion shifted",
+      "issue"
     ]
   },
   "cluster_sizes": {
-    "0": 20,
-    "1": 180,
-    "2": 100
+    "0": 3,
+    "1": 19,
+    "2": 8
   }
 }

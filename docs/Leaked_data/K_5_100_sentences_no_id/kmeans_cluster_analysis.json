@@ -1,0 +1,71 @@
+{
+  "top_features": {
+    "0": [
+      "the policy",
+      "to",
+      "to reduce",
+      "reduce",
+      "policy aims",
+      "policy",
+      "reduce inflation",
+      "aims",
+      "aims to",
+      "inflation"
+    ],
+    "1": [
+      "new",
+      "is",
+      "upcoming",
+      "upcoming election",
+      "the upcoming",
+      "voters",
+      "voters registered",
+      "registered",
+      "election",
+      "registered for"
+    ],
+    "2": [
+      "renewable energy",
+      "renewable",
+      "are crucial",
+      "energy",
+      "in renewable",
+      "innovations in",
+      "innovations",
+      "crucial",
+      "energy are",
+      "in"
+    ],
+    "3": [
+      "trained hard",
+      "trained",
+      "the olympics",
+      "the athlete",
+      "olympics",
+      "hard for",
+      "hard",
+      "athlete trained",
+      "athlete",
+      "for the"
+    ],
+    "4": [
+      "year",
+      "will",
+      "will be",
+      "held",
+      "held next",
+      "next",
+      "next year",
+      "elections will",
+      "elections",
+      "be"
+    ]
+  },
+  "cluster_sizes": {
+    "0": 20,
+    "1": 220,
+    "2": 20,
+    "3": 20,
+    "4": 20
+  }
+}

@@ -1,7 +1,6 @@
 import logging
-import os
-from datetime import datetime
 from pathlib import Path
+
 
 def setup_logging(log_level: str = "INFO", log_file: Path = None, console_output: bool = True):
     """
@@ -39,6 +38,7 @@ def setup_logging(log_level: str = "INFO", log_file: Path = None, console_output
         logger.addHandler(file_handler)
 
     return logger
+
 
 # Example usage (can be called from main script)
 # if __name__ == "__main__":

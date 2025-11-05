@@ -1,13 +1,15 @@
-from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
 import numpy as np
-from typing import Union
+from sklearn.preprocessing import MinMaxScaler, StandardScaler
 
 from text_categorizer.utils.exceptions import VectorizationError
+
 
 class VectorScaler:
     """
     A wrapper for vector scaling (StandardScaler or MinMaxScaler).
     """
+
     def __init__(self, method: str = "standard"):
         if method == "standard":
             self.scaler = StandardScaler()

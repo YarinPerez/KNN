@@ -1,12 +1,14 @@
 import unittest
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
+
+from text_categorizer.config import Config
 from text_categorizer.visualization.clusters import plot_clusters
 from text_categorizer.visualization.performance import plot_confusion_matrix
-from text_categorizer.config import Config
+
 
 class TestVisualization(unittest.TestCase):
-
     def setUp(self):
         self.config = Config.load("C:/25D/L16/KNN/config/default_config.json")
         self.vectors = np.random.rand(40, 10)
@@ -22,5 +24,6 @@ class TestVisualization(unittest.TestCase):
         self.assertIsInstance(fig, plt.Figure)
         plt.close(fig)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

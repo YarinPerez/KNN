@@ -1,10 +1,14 @@
+from typing import Any, Dict, Tuple
+
 import numpy as np
 from sklearn.cluster import KMeans
-from typing import Tuple, Dict, Any
 
 from text_categorizer.utils.exceptions import ModelError
 
-def run_kmeans(vectors: np.ndarray, n_clusters: int, config: Dict[str, Any]) -> Tuple[np.ndarray, KMeans, Dict[str, Any]]:
+
+def run_kmeans(
+    vectors: np.ndarray, n_clusters: int, config: Dict[str, Any]
+) -> Tuple[np.ndarray, KMeans, Dict[str, Any]]:
     """
     Runs K-means clustering on the provided vectors.
 
@@ -34,7 +38,7 @@ def run_kmeans(vectors: np.ndarray, n_clusters: int, config: Dict[str, Any]) -> 
             "n_init": config.get("n_init", 10),
             "max_iter": config.get("max_iter", 300),
             "algorithm": config.get("algorithm", "lloyd"),
-            "random_state": config.get("random_state", 42) # Ensure reproducibility
+            "random_state": config.get("random_state", 42),  # Ensure reproducibility
         }
         kmeans = KMeans(**kmeans_params)
         cluster_labels = kmeans.fit_predict(vectors)

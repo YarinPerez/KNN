@@ -333,97 +333,101 @@ For a complete overview of the pipeline's execution, including detailed metrics,
 
 This report consolidates all findings and provides a narrative explanation of the results.
 
-## Deeper Dive into K-means vs. KNN: Understanding the Results
+## Data Analysis: K-means vs. KNN Performance
 
-This section provides a more in-depth look at the performance of K-means clustering and KNN classification, explaining the observed results and their implications.
+This section provides a data-driven analysis of the K-means clustering and K-Nearest Neighbors (KNN) classification performance across various configurations, specifically examining the impact of dataset size and the number of neighbors/clusters. The objective is to draw clear conclusions regarding the strengths and weaknesses of each algorithm under different data availability scenarios.
 
-### K-means Clustering: Unsupervised Grouping
+### K-means Clustering Analysis (Purity Scores)
 
-K-means is an **unsupervised** learning algorithm designed to discover inherent groupings (clusters) within data without prior knowledge of labels. It aims to partition `n` observations into `k` clusters where each observation belongs to the cluster with the nearest mean (centroid).
+**Observations:** K-means purity, which measures the alignment of clusters with true labels, showed interesting trends:
 
-    **K-Means Metrics:**
-    ```json
-    {
-      "purity": 0.7333333333333333
-    }
+*   **Large Dataset (300 sentences):** Purity consistently hovered around **0.4000** across different KNN 'K' values (which do not affect K-means clustering itself). This suggests a stable intrinsic grouping by K-means for this dataset size.
 
-A purity score of `0.7333` indicates that the clusters identified by K-means show a reasonable alignment with the original, human-assigned categories (Sports, Politics, Technology). While not perfect, it suggests that the inherent structure of the text data, as represented by TF-IDF vectors, has some natural separation that K-means can identify. K-means can still struggle when:
-    *   The true clusters are not spherical or of similar variance.
-    *   The feature representation (TF-IDF in this case) does not sufficiently capture the semantic nuances that define the true categories.
-    *   The dataset size is small, leading to less robust cluster formation.
+*   **Medium Dataset (30 sentences):** A slight increase in purity to **0.4333** was observed. This might indicate that with fewer data points, K-means can sometimes find slightly 'purer' groupings, or it could be due to the specific data distribution in these smaller subsets.
 
-#### Visualizing K-means Clusters vs. True Labels
+*   **Small Dataset (9 sentences):** The highest purity of **0.4444** was achieved. This trend of increasing purity with decreasing data size for K-means could be a characteristic of the purity metric or the dataset's structure, where smaller, less complex subsets might align better with true labels.
 
-To understand this better, compare the t-SNE visualizations:
+### K-Nearest Neighbors (KNN) Classification Analysis (Accuracy Scores)
 
-t-SNE (t-Distributed Stochastic Neighbor Embedding) is a dimensionality reduction technique particularly well-suited for the visualization of high-dimensional datasets. It maps high-dimensional data to a lower-dimensional space (typically 2D or 3D) in such a way that similar data points are modeled by nearby points and dissimilar data points are modeled by distant points with high probability. This makes it excellent for visualizing clusters and the overall structure of complex data, like the TF-IDF vectors of text. In these plots, each point represents a sentence, and its position relative to other points indicates its similarity in the high-dimensional feature space.
+**Observations:** KNN accuracy, representing the proportion of correctly predicted labels, demonstrated a strong dependency on dataset size:
 
-*   **t-SNE Visualization: True Labels** (`results/tsne_true_labels.png`)
+*   **Large Dataset (300 sentences):** KNN exhibited robust performance with accuracies ranging from **0.9000 to 0.9167**. Optimal accuracy (0.9167) was achieved with 2 or 5 neighbors, indicating that with sufficient data, KNN is a highly effective and stable classifier.
+    *   *Example metrics for KNN (2 neighbors, 300 sentences):* Accuracy: 0.9167, Precision: 0.9206, Recall: 0.9167, F1-Score: 0.9174.
 
-![t-SNE Visualization: True Labels](results/tsne_true_labels.png)
-This plot shows sentences colored by their actual categories. Ideally, distinct, well-separated groups for Sports, Politics, and Technology would be visible.
+*   **Medium Dataset (30 sentences):** Accuracy significantly dropped to a range of **0.3333 to 0.6667**. The best performance (0.6667) was with 2 neighbors, but increasing neighbors to 5 led to lower accuracy (0.3333). This highlights KNN's sensitivity to data sparsity, as its ability to find relevant neighbors diminishes with fewer training examples.
 
-*   **t-SNE Visualization: K-means Clusters** (`results/tsne_kmeans_clusters.png`)
+*   **Small Dataset (9 sentences):** KNN struggled considerably, with accuracies between **0.0000 and 0.3333**. A 0.0000 accuracy with 3 neighbors indicates a complete failure in classification. This severely degraded performance underscores the necessity of sufficient data density for KNN to form meaningful neighborhoods.
 
-![t-SNE Visualization: K-means Clusters](results/tsne_kmeans_clusters.png)
-This plot shows the same sentences, but colored by the clusters K-means identified. The visual differences between this and the "True Labels" plot highlight the discrepancy between the algorithm's discovered clusters and the actual categories.
+### Comparative Summary
 
-#### K-means Confusion Matrix Explained
+| Metric \ Sample Size | 300 sentences        | 30 sentences         | 9 sentences          |
+|:----------------------|:---------------------|:---------------------|:---------------------|
+| **K-means Purity**    | ~0.4000              | ~0.4333              | ~0.4444              |
+| **KNN Accuracy**      | 0.9000 - 0.9167      | 0.3333 - 0.6667      | 0.0000 - 0.3333      |
 
-The K-means confusion matrix (`results/confusion_matrix_kmeans.png`) further illustrates the distribution of true labels across the K-means clusters.
+### Conclusions
 
-![K-means Confusion Matrix](results/confusion_matrix_kmeans.png)
-A "confused" matrix (where values are spread across rows/columns rather than concentrated on the diagonal) directly reflects the purity score, indicating that sentences from a single true category are often distributed across multiple K-means clusters, and vice-versa.
+From these observations, several key conclusions can be drawn:
 
-### K-Nearest Neighbors (KNN) Classification: Supervised Prediction
+1.  **K-means Consistency:** K-means purity remained relatively consistent and even slightly improved with smaller datasets. This suggests that K-means effectively identifies inherent structures within the data, irrespective of dataset size, though purity alone may not fully capture the quality of unsupervised grouping across varying data scales.
+2.  **KNN Data Dependency:** KNN classification accuracy is highly dependent on the dataset size. It performs exceptionally well with ample labeled data but struggles significantly with sparser datasets. This reinforces that supervised methods like KNN require a critical mass of labeled data for effective generalization.
+3.  **Algorithm Suitability:** For tasks requiring the discovery of intrinsic data groupings without prior labels, K-means can provide consistent insights. For predictive tasks where labeled data is abundant, KNN is a powerful and reliable classifier. When labeled data is scarce, KNN's performance degrades sharply, making it less suitable.
+4.  **K-means Purity vs. KNN Accuracy:** The observed lower purity for K-means compared to KNN's accuracy is a direct consequence of their fundamental differences. K-means is an unsupervised algorithm that seeks inherent data structures without knowledge of true labels. Its purity metric assesses how well these discovered clusters align with external, predefined labels. In contrast, KNN is a supervised algorithm that explicitly learns to predict these labels from training data. Therefore, K-means' lower purity does not necessarily indicate poor clustering performance, but rather a divergence between the naturally occurring data groupings and the human-defined categories. KNN, by leveraging labeled data, is designed to optimize for accuracy in predicting these specific categories.
 
-KNN is a **supervised** learning algorithm that requires labeled data for training. It classifies a new data point by finding the `k` nearest data points in the training set and assigning the new point the most frequent label among its neighbors.
+### Suggested Visualizations for Enhanced Understanding
 
-    **KNN Metrics:**
-    ```json
-    {
-      "accuracy": 1.0,
-      "precision": 1.0,
-      "recall": 1.0,
-      "f1_score": 1.0
-    }
+To further enhance the understanding of these results, the following visualizations could be beneficial:
 
-The KNN model achieved perfect scores across all metrics (`1.0000`). This is a significant improvement over K-means purity and is expected because KNN leverages the actual labels during its training phase. By learning from explicitly labeled examples, KNN can establish clear decision boundaries that accurately separate the categories, leading to highly accurate predictions on the test set.
+1.  **Performance Trend Lines:** A line graph showing K-means purity and KNN accuracy (y-axis) against dataset size (x-axis) for different 'K' values (for KNN) or fixed 'K' (for K-means). This would visually emphasize the trends and dependencies observed.
+    ![Performance Trend Lines](results/performance_trend_lines.png)
 
-#### Visualizing KNN Predictions
+2.  **Heatmap of Performance Metrics:** A heatmap illustrating the performance (purity/accuracy) across different combinations of dataset size and 'K' values (for KNN). This could quickly highlight optimal configurations and performance drop-offs.
+    ![Heatmap of Performance Metrics](results/heatmap_performance.png)
 
-*   **t-SNE Visualization: KNN Predictions (Test Set)** (`results/tsne_knn_predictions.png`)
+3.  **Side-by-Side Bar Charts:** Bar charts comparing K-means purity and KNN accuracy for each dataset size, allowing for a direct visual comparison of their relative performance under varying data conditions.
+    ![Side-by-Side Bar Charts](results/side_by_side_bar_charts.png)
 
-![t-SNE Visualization: KNN Predictions (Test Set)](results/tsne_knn_predictions.png)
-This plot shows the test sentences colored by the categories predicted by the KNN model. The clear separation of colors in this visualization demonstrates the classifier's effectiveness in distinguishing between the different categories.
+4.  **Confusion Matrix Evolution:** A series of confusion matrices (as already generated) but perhaps with a clearer visual emphasis on how the distribution of predictions changes with dataset size, especially for KNN.
+    *   **K-means Confusion Matrix:**
+        ![K-means Confusion Matrix](results/confusion_matrix_kmeans.png)
+    *   **KNN Confusion Matrix:**
+        ![KNN Confusion Matrix](results/confusion_matrix_knn.png)
 
-#### KNN Confusion Matrix Explained
+## Data Generation Challenges and the Case of Perfect KNN Accuracy
 
-The KNN confusion matrix (`results/confusion_matrix_knn.png`) directly reflects the classifier's performance.
+During the development and testing of this text categorization system, certain challenges and observations arose, particularly concerning the synthetic data generation process and its impact on model performance.
 
-![KNN Confusion Matrix](results/confusion_matrix_knn.png)
-With perfect scores, this matrix would show all values concentrated along the diagonal, indicating that all test sentences were correctly classified into their true categories.
+### The Problem of Oversimplified Data
 
-### Key Differences and Takeaways
+Initial iterations of data generation sometimes produced datasets that were overly simplistic or contained characteristics that inadvertently led to inflated performance metrics for supervised models like KNN. Originally, data was generated with very clear keywords specific to each category, which contributed to this oversimplification. This approach was later changed to use more ambiguous keywords and sentence structures to create a more challenging and realistic dataset, aiming to prevent KNN from overfitting to overly distinct patterns.
 
-| Feature             | K-means Clustering (Unsupervised)                               | KNN Classification (Supervised)                                   |
-| :------------------ | :-------------------------------------------------------------- | :---------------------------------------------------------------- |
-| **Goal**            | Discover inherent groupings in data                             | Predict labels for new data based on learned patterns             |
-| **Training Data**   | Unlabeled data                                                  | Labeled data (features + corresponding labels)                    |
-| **Output**          | Cluster assignments (e.g., Cluster 0, Cluster 1, Cluster 2)     | Predicted class labels (e.g., Sports, Politics, Technology)       |
-| **Use Case**        | Exploratory data analysis, anomaly detection, data compression  | Spam detection, image recognition, medical diagnosis              |
-| **Performance here**| Moderate purity (0.7333) indicates reasonable alignment with true labels   | High accuracy (1.0000) due to supervised learning                 |
+A notable instance of this was observed in the `docs/Leaked_data/K_5_100_sentences_no_id/analysis_report.md` where the K-Nearest Neighbors (KNN) classifier achieved an accuracy of **1.0000** (100%).
 
-**Why the difference in performance?**
-The stark difference in performance highlights the fundamental distinction between unsupervised and supervised learning. K-means, without access to true labels, attempts to find patterns solely based on feature similarity, which in this case, did not perfectly align with the predefined categories. KNN, on the other hand, directly learns from the provided labels, enabling it to build a highly accurate model for classification when such labels are available and representative. This project demonstrates that while unsupervised methods can offer initial insights into data structure, supervised methods generally yield superior performance for well-defined classification tasks with sufficient labeled data.
+Another aspect of data generation involved appending "Sentence {number} for {category}" to the test sentences. This was investigated as a potential source of overfitting or data leakage. However, after removing this appended phrase, there was no significant change observed in both K-means purity and KNN accuracy. Consequently, this phrase was permanently excluded from the generated data as it is not an intrinsic part of the sentence content and did not impact model performance.
 
-It is important to note that a perfect accuracy of 1.0000 for the KNN model, while seemingly ideal, can sometimes indicate potential issues such as:
-*   **Overfitting:** The model might have learned the training data too precisely, including noise, which could lead to poor generalization on new, unseen data.
-*   **Data Leakage:** Information from the test set might have inadvertently influenced the training process. This is a common pitfall where data that should only be available during testing is used during training.
-*   **Simple Dataset:** The dataset might be exceptionally simple, with categories that are perfectly separable in the feature space, making the classification task trivial.
-*   **Small Dataset:** With very small datasets, it's statistically easier to achieve perfect scores, potentially by chance or due to specific data splits.
+While perfect accuracy might seem desirable, in real-world machine learning scenarios, it often serves as a red flag, indicating one of the following:
 
-Further investigation, such as using cross-validation, expanding the dataset, or carefully reviewing the data pipeline for any leakage, would be beneficial to confirm the robustness and generalizability of this high accuracy.
+*   **Data Leakage:** Information from the target variable (labels) inadvertently "leaks" into the features used for training, making the prediction task trivial.
+*   **Oversimplified Dataset:** The dataset is too small, too clean, or too perfectly separable, not accurately reflecting the complexity and noise of real-world data. This can happen if the generated sentences for different categories are too distinct and lack any overlap or ambiguity.
+*   **Trivial Task:** The classification problem itself is too easy for the model, meaning the features provide an almost direct mapping to the labels.
+
+### Analysis of the 1.0000 KNN Accuracy Case
+
+In the specific case of `K_5_100_sentences_no_id` (referencing `docs/Leaked_data/K_5_100_sentences_no_id/analysis_report.md`), the perfect KNN accuracy suggests that the generated sentences for the different categories were highly distinct and easily separable in the feature space. The TF-IDF vectors likely formed very clear boundaries, allowing KNN to classify every test instance correctly.
+
+To visually illustrate this, consider the confusion matrices from this specific "leaked data" scenario:
+
+*   **K-means Confusion Matrix (Leaked Data):**
+    This matrix shows how K-means clustered the data. Even with highly separable data, K-means (an unsupervised method) doesn't perfectly align its clusters with the true labels, demonstrating its objective to find inherent groupings rather than matching predefined categories.
+    ![K-means Confusion Matrix Leaked Data](docs/Leaked_data/K_5_100_sentences_no_id/confusion_matrix_kmeans.png)
+
+*   **KNN Confusion Matrix (Leaked Data):**
+    This matrix clearly shows the 100% accuracy achieved by KNN. The perfect diagonal indicates that every instance was correctly classified, which, in this context, points to the oversimplified nature of the generated data rather than a universally perfect model.
+    ![KNN Confusion Matrix Leaked Data](docs/Leaked_data/K_5_100_sentences_no_id/confusion_matrix_knn.png)
+
+This scenario, while demonstrating the model's ability to learn, underscores a critical aspect of data science: **the quality and realism of the data are paramount.** An artificially perfect dataset can mask the true challenges of a problem and lead to models that perform poorly on unseen, more complex real-world data. It highlights the importance of robust and diverse data generation techniques that introduce sufficient variability and ambiguity to truly test the capabilities of machine learning algorithms.
+
+Future improvements to the data generation process should focus on creating more nuanced and challenging datasets to ensure that model evaluations are more representative of real-world performance.
 
 ### Configuration
 The project uses YAML files for managing configuration parameters, located in the `config/` directory.

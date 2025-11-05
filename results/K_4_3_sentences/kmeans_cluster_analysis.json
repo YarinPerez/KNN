@@ -1,0 +1,45 @@
+{
+  "top_features": {
+    "0": [
+      "new",
+      "response has",
+      "the public",
+      "been",
+      "has been",
+      "public response",
+      "public",
+      "response",
+      "varied",
+      "been varied"
+    ],
+    "1": [
+      "provides critical",
+      "data",
+      "data analysis",
+      "critical insights",
+      "critical",
+      "insights",
+      "impact",
+      "analysis provides",
+      "analysis",
+      "provides"
+    ],
+    "2": [
+      "was high",
+      "role this",
+      "role",
+      "separately",
+      "separately citizen",
+      "this development",
+      "this",
+      "throughout",
+      "development has",
+      "broad implications"
+    ]
+  },
+  "cluster_sizes": {
+    "0": 6,
+    "1": 2,
+    "2": 1
+  }
+}

@@ -1,20 +1,23 @@
 from typing import List
+
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
+
 from text_categorizer.utils.exceptions import PreprocessingError
 
 # Download necessary NLTK data (only once)
 try:
-    nltk.data.find('corpora/stopwords')
+    nltk.data.find("corpora/stopwords")
 except LookupError:
-    nltk.download('stopwords')
+    nltk.download("stopwords")
 try:
-    nltk.data.find('corpora/wordnet')
+    nltk.data.find("corpora/wordnet")
 except LookupError:
-    nltk.download('wordnet')
+    nltk.download("wordnet")
 
-def remove_stopwords(tokens: List[str], language: str = 'english') -> List[str]:
+
+def remove_stopwords(tokens: List[str], language: str = "english") -> List[str]:
     """
     Removes stopwords from a list of tokens.
 
@@ -30,7 +33,7 @@ def remove_stopwords(tokens: List[str], language: str = 'english') -> List[str]:
     """
     if not isinstance(tokens, list) or not all(isinstance(t, str) for t in tokens):
         raise PreprocessingError("Input tokens for stopword removal must be a list of strings.")
-    
+
     try:
         stop_words = set(stopwords.words(language))
     except OSError:
@@ -38,6 +41,7 @@ def remove_stopwords(tokens: List[str], language: str = 'english') -> List[str]:
 
     filtered_tokens = [word for word in tokens if word not in stop_words]
     return filtered_tokens
+
 
 def lemmatize_tokens(tokens: List[str]) -> List[str]:
     """

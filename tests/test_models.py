@@ -1,13 +1,15 @@
 import unittest
+
 import numpy as np
-from text_categorizer.models.kmeans import run_kmeans
-from text_categorizer.models.knn import train_knn, predict_knn
-from text_categorizer.evaluation.metrics import calculate_metrics
-from text_categorizer.evaluation.analysis import analyze_clusters
+
 from text_categorizer.config import Config
+from text_categorizer.evaluation.analysis import analyze_clusters
+from text_categorizer.evaluation.metrics import calculate_metrics
+from text_categorizer.models.kmeans import run_kmeans
+from text_categorizer.models.knn import predict_knn, train_knn
+
 
 class TestModels(unittest.TestCase):
-
     def setUp(self):
         self.config = Config.load("C:/25D/L16/KNN/config/default_config.json")
         self.vectors = np.random.rand(30, 10)
@@ -35,5 +37,6 @@ class TestModels(unittest.TestCase):
         self.assertIn("top_features", analysis)
         self.assertEqual(len(analysis["top_features"]), 3)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

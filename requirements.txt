@@ -8,3 +8,4 @@ sentence-transformers
 matplotlib
 seaborn
 pytest
+ruff

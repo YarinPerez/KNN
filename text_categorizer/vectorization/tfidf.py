@@ -1,19 +1,21 @@
-from sklearn.feature_extraction.text import TfidfVectorizer
 from typing import List, Optional
+
 import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 from text_categorizer.utils.exceptions import VectorizationError
+
 
 class TFIDFVectorizerWrapper:
     """
     A wrapper around TfidfVectorizer to provide a consistent interface.
     """
-    def __init__(self, max_features: Optional[int] = None, ngram_range: tuple = (1, 1), min_df: int = 1, max_df: float = 1.0):
+
+    def __init__(
+        self, max_features: Optional[int] = None, ngram_range: tuple = (1, 1), min_df: int = 1, max_df: float = 1.0
+    ):
         self.vectorizer = TfidfVectorizer(
-            max_features=max_features,
-            ngram_range=ngram_range,
-            min_df=min_df,
-            max_df=max_df
+            max_features=max_features, ngram_range=ngram_range, min_df=min_df, max_df=max_df
         )
         self.feature_names: Optional[List[str]] = None
 

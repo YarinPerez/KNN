@@ -1,11 +1,14 @@
 import json
-import yaml
 from pathlib import Path
+
+import yaml
+
 
 class Config:
     """
     Manages the loading and access of configuration parameters from a YAML file.
     """
+
     _instance = None
 
     def __new__(cls, config_path: Path = None):
@@ -22,8 +25,8 @@ class Config:
         """
         if not config_path.exists():
             raise FileNotFoundError(f"Configuration file not found: {config_path}")
-        
-        with open(config_path, 'r') as f:
+
+        with open(config_path, "r") as f:
             self._config.update(yaml.safe_load(f))
 
     def get(self, key: str, default=None):
@@ -31,7 +34,7 @@ class Config:
         Retrieves a configuration value using a dot-separated key.
         Example: config.get('section.subsection.key')
         """
-        keys = key.split('.')
+        keys = key.split(".")
         value = self._config
         for k in keys:
             if isinstance(value, dict) and k in value:
@@ -45,14 +48,14 @@ class Config:
         Sets a configuration value using a dot-separated key.
         Example: config.set('section.subsection.key', new_value)
         """
-        keys = key.split('.')
+        keys = key.split(".")
         target = self._config
         for i, k in enumerate(keys):
             if i == len(keys) - 1:
                 target[k] = value
             else:
                 if not isinstance(target, dict):
-                    raise TypeError(f"Cannot set value: '{'.'.join(keys[:i+1])}' is not a dictionary.")
+                    raise TypeError(f"Cannot set value: '{'.'.join(keys[: i + 1])}' is not a dictionary.")
                 if k not in target:
                     target[k] = {}
                 target = target[k]

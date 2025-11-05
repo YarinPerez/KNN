@@ -1,0 +1,80 @@
+[
+    {
+        "dataset_size": 300,
+        "kmeans_purity": 0.3867,
+        "knn_neighbors": 5,
+        "knn_accuracy": 0.85
+    },
+    {
+        "dataset_size": 300,
+        "kmeans_purity": 0.4,
+        "knn_neighbors": 2,
+        "knn_accuracy": 0.9167
+    },
+    {
+        "dataset_size": 30,
+        "kmeans_purity": 0.4333,
+        "knn_neighbors": 2,
+        "knn_accuracy": 0.6667
+    },
+    {
+        "dataset_size": 9,
+        "kmeans_purity": 0.4444,
+        "knn_neighbors": 2,
+        "knn_accuracy": 0.3333
+    },
+    {
+        "dataset_size": 300,
+        "kmeans_purity": 0.4,
+        "knn_neighbors": 3,
+        "knn_accuracy": 0.9
+    },
+    {
+        "dataset_size": 30,
+        "kmeans_purity": 0.4333,
+        "knn_neighbors": 3,
+        "knn_accuracy": 0.5
+    },
+    {
+        "dataset_size": 9,
+        "kmeans_purity": 0.4444,
+        "knn_neighbors": 3,
+        "knn_accuracy": 0.0
+    },
+    {
+        "dataset_size": 300,
+        "kmeans_purity": 0.4,
+        "knn_neighbors": 4,
+        "knn_accuracy": 0.9
+    },
+    {
+        "dataset_size": 30,
+        "kmeans_purity": 0.4333,
+        "knn_neighbors": 4,
+        "knn_accuracy": 0.5
+    },
+    {
+        "dataset_size": 9,
+        "kmeans_purity": 0.4444,
+        "knn_neighbors": 4,
+        "knn_accuracy": 0.3333
+    },
+    {
+        "dataset_size": 300,
+        "kmeans_purity": 0.4,
+        "knn_neighbors": 5,
+        "knn_accuracy": 0.9167
+    },
+    {
+        "dataset_size": 30,
+        "kmeans_purity": 0.4333,
+        "knn_neighbors": 5,
+        "knn_accuracy": 0.3333
+    },
+    {
+        "dataset_size": 9,
+        "kmeans_purity": 0.4444,
+        "knn_neighbors": 5,
+        "knn_accuracy": 0.3333
+    }
+]

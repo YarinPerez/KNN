@@ -1,10 +1,14 @@
+from typing import Any, Dict, List
+
 import numpy as np
 import pandas as pd
-from typing import List, Dict, Any
 
 from text_categorizer.utils.exceptions import ModelError
 
-def analyze_clusters(vectors: np.ndarray, cluster_labels: np.ndarray, feature_names: List[str], top_n: int = 10) -> Dict[str, Any]:
+
+def analyze_clusters(
+    vectors: np.ndarray, cluster_labels: np.ndarray, feature_names: List[str], top_n: int = 10
+) -> Dict[str, Any]:
     """
     Analyzes cluster characteristics, such as top keywords per cluster.
 
@@ -17,7 +21,8 @@ def analyze_clusters(vectors: np.ndarray, cluster_labels: np.ndarray, feature_na
     Returns:
         Dict[str, Any]: A dictionary containing cluster analysis results.
             - 'top_features': A dictionary where keys are cluster IDs and values are lists of top feature names.
-            - 'cluster_sizes': A dictionary where keys are cluster IDs and values are the number of samples in each cluster.
+            - 'cluster_sizes': A dictionary where keys are cluster IDs and values are the number of
+              samples in each cluster.
 
     Raises:
         ModelError: If input arrays are invalid or analysis fails.
@@ -61,6 +66,7 @@ def analyze_clusters(vectors: np.ndarray, cluster_labels: np.ndarray, feature_na
 
     return analysis_results
 
+
 def compare_methods(clustering_results: Dict[str, Any], classification_results: Dict[str, Any]) -> pd.DataFrame:
     """
     Compares clustering vs classification performance.
@@ -72,11 +78,7 @@ def compare_methods(clustering_results: Dict[str, Any], classification_results: 
     Returns:
         pd.DataFrame: Comparison DataFrame with side-by-side metrics.
     """
-    comparison_data = {
-        "Metric": [],
-        "Clustering": [],
-        "Classification": []
-    }
+    comparison_data = {"Metric": [], "Clustering": [], "Classification": []}
 
     # Assuming both results dicts have similar metric keys
     for metric_name in clustering_results.keys():
@@ -84,5 +86,5 @@ def compare_methods(clustering_results: Dict[str, Any], classification_results: 
             comparison_data["Metric"].append(metric_name)
             comparison_data["Clustering"].append(clustering_results[metric_name])
             comparison_data["Classification"].append(classification_results[metric_name])
-    
+
     return pd.DataFrame(comparison_data)

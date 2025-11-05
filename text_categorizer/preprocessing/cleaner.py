@@ -1,5 +1,7 @@
 import re
+
 from text_categorizer.utils.exceptions import PreprocessingError
+
 
 def clean_text(text: str, lowercase: bool = True, remove_punctuation: bool = True) -> str:
     """
@@ -24,9 +26,9 @@ def clean_text(text: str, lowercase: bool = True, remove_punctuation: bool = Tru
 
     if remove_punctuation:
         # Remove punctuation (keep alphanumeric and spaces)
-        text = re.sub(r'[^\w\s]', '', text)
+        text = re.sub(r"[^\w\s]", "", text)
 
     # Remove extra whitespace, including newlines and tabs, and strip leading/trailing spaces
-    text = re.sub(r'\s+', ' ', text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
 
     return text

@@ -1,61 +1,61 @@
 id,text,label
-0,The team won the championship. Sentence 1 for Sports.,Sports
-5,The team won the championship. Sentence 6 for Sports.,Sports
-16,Elections will be held next year. Sentence 17 for Politics.,Politics
-5,Artificial intelligence is advancing rapidly. Sentence 6 for Technology.,Technology
-13,The athlete trained hard for the Olympics. Sentence 14 for Sports.,Sports
-14,Programmers are developing new apps. Sentence 15 for Technology.,Technology
-13,The policy aims to reduce inflation. Sentence 14 for Politics.,Politics
-8,Innovations in renewable energy are crucial. Sentence 9 for Technology.,Technology
-12,Basketball is a popular sport. Sentence 13 for Sports.,Sports
-17,Smartphones have powerful processors. Sentence 18 for Technology.,Technology
-6,New software updates were released. Sentence 7 for Technology.,Technology
-10,Artificial intelligence is advancing rapidly. Sentence 11 for Technology.,Technology
-11,Elections will be held next year. Sentence 12 for Politics.,Politics
-3,The athlete trained hard for the Olympics. Sentence 4 for Sports.,Sports
-12,Smartphones have powerful processors. Sentence 13 for Technology.,Technology
-17,Basketball is a popular sport. Sentence 18 for Sports.,Sports
-8,The athlete trained hard for the Olympics. Sentence 9 for Sports.,Sports
-6,He scored a goal in the match. Sentence 7 for Sports.,Sports
-0,Artificial intelligence is advancing rapidly. Sentence 1 for Technology.,Technology
-4,Football season is starting soon. Sentence 5 for Sports.,Sports
-3,Innovations in renewable energy are crucial. Sentence 4 for Technology.,Technology
-19,Football season is starting soon. Sentence 20 for Sports.,Sports
-14,Voters registered for the upcoming election. Sentence 15 for Politics.,Politics
-18,Innovations in renewable energy are crucial. Sentence 19 for Technology.,Technology
-5,The government passed a new law. Sentence 6 for Politics.,Politics
-16,New software updates were released. Sentence 17 for Technology.,Technology
-15,The team won the championship. Sentence 16 for Sports.,Sports
-7,Politicians debated the economy. Sentence 8 for Politics.,Politics
-9,Football season is starting soon. Sentence 10 for Sports.,Sports
-10,The government passed a new law. Sentence 11 for Politics.,Politics
-6,Elections will be held next year. Sentence 7 for Politics.,Politics
-16,He scored a goal in the match. Sentence 17 for Sports.,Sports
-4,Voters registered for the upcoming election. Sentence 5 for Politics.,Politics
-15,Artificial intelligence is advancing rapidly. Sentence 16 for Technology.,Technology
-11,He scored a goal in the match. Sentence 12 for Sports.,Sports
-12,Politicians debated the economy. Sentence 13 for Politics.,Politics
-13,Innovations in renewable energy are crucial. Sentence 14 for Technology.,Technology
-1,New software updates were released. Sentence 2 for Technology.,Technology
-17,Politicians debated the economy. Sentence 18 for Politics.,Politics
-9,Voters registered for the upcoming election. Sentence 10 for Politics.,Politics
-4,Programmers are developing new apps. Sentence 5 for Technology.,Technology
-1,He scored a goal in the match. Sentence 2 for Sports.,Sports
-1,Elections will be held next year. Sentence 2 for Politics.,Politics
-2,Basketball is a popular sport. Sentence 3 for Sports.,Sports
-7,Smartphones have powerful processors. Sentence 8 for Technology.,Technology
-19,Voters registered for the upcoming election. Sentence 20 for Politics.,Politics
-15,The government passed a new law. Sentence 16 for Politics.,Politics
-3,The policy aims to reduce inflation. Sentence 4 for Politics.,Politics
-9,Programmers are developing new apps. Sentence 10 for Technology.,Technology
-10,The team won the championship. Sentence 11 for Sports.,Sports
-2,Politicians debated the economy. Sentence 3 for Politics.,Politics
-18,The athlete trained hard for the Olympics. Sentence 19 for Sports.,Sports
-19,Programmers are developing new apps. Sentence 20 for Technology.,Technology
-0,The government passed a new law. Sentence 1 for Politics.,Politics
-7,Basketball is a popular sport. Sentence 8 for Sports.,Sports
-2,Smartphones have powerful processors. Sentence 3 for Technology.,Technology
-14,Football season is starting soon. Sentence 15 for Sports.,Sports
-8,The policy aims to reduce inflation. Sentence 9 for Politics.,Politics
-11,New software updates were released. Sentence 12 for Technology.,Technology
-18,The policy aims to reduce inflation. Sentence 19 for Politics.,Politics
+52,Experts are analyzing the situation.. Participants showed remarkable dedication.,Sports
+99,The rules of engagement were clearly defined.. It's a topic of widespread interest.,Sports
+14,Leaders convened to address pressing matters.,Politics
+99,leading to new challenges. Innovation drives market evolution.. Many factors contribute to the outcome.,Technology
+60,The physical demands were considerable.. The discussion is ongoing.,Sports
+71,"Digital transformation is a key objective.. Meanwhile, there are multiple perspectives.",Technology
+60,Legislative processes are often complex.. This development has broad implications.,Politics
+74,"However, the impact is still being assessed.. This could shape future trends.. Digital transformation is a key objective.",Technology
+20,"Experts are analyzing the situation.. The rules of engagement were clearly defined.. Consequently, the impact is still being assessed.",Sports
+92,This development has broad implications.. Algorithms are continuously refined.,Technology
+87,Development cycles are increasingly rapid.. The discussion is ongoing.,Technology
+82,"with significant implications. Data analysis provides critical insights.. In contrast, many factors contribute to the outcome.",Technology
+119,The public response has been varied.. Citizen feedback played a crucial role.. leading to new challenges.,Politics
+23,drawing international attention. Competitive spirit was evident among all.. It's a topic of widespread interest.,Sports
+20,Digital transformation is a key objective.. The public response has been varied.,Technology
+92,The event concluded with unexpected results.,Sports
+74,drawing international attention. Competitive spirit was evident among all.. The impact is still being assessed.,Sports
+87,It's a topic of widespread interest.. The physical demands were considerable.,Sports
+52,"It's a topic of widespread interest.. Ultimately, it's a topic of widespread interest.. Algorithms are continuously refined.",Technology
+103,sparking considerable debate. Competitive spirit was evident among all.,Sports
+23,"Additionally, a new strategy was implemented for the next phase.. User experience is a primary concern.. The public response has been varied.",Technology
+102,after much deliberation. There are multiple perspectives.. The physical demands were considerable.,Sports
+71,leading to new challenges. Many factors contribute to the outcome.. Legislative processes are often complex.,Politics
+51,Innovation drives market evolution.. The public response has been varied.. sparking considerable debate.,Technology
+99,"There are multiple perspectives.. Decisions will impact various sectors.. Consequently, there are multiple perspectives.. drawing international attention.",Politics
+14,The impact is still being assessed.. The platform underwent significant upgrades.. with significant implications.,Technology
+106,in an unexpected turn of events. Competitive spirit was evident among all.. The impact is still being assessed.,Sports
+108,"The discussion is ongoing.. Leaders convened to address pressing matters.. Moreover, the outcome generated much discussion.. highlighting key differences.",Politics
+86,This development has broad implications.. The event concluded with unexpected results.,Sports
+82,"Citizen feedback played a crucial role.. This development has broad implications.. Ultimately, the impact is still being assessed.",Politics
+87,with significant implications. Decisions will impact various sectors.. The impact is still being assessed.,Politics
+14,"This development has broad implications.. However, it's a topic of widespread interest.. Preparation involved extensive training.",Sports
+103,The impact is still being assessed.. leading to new challenges. The administration outlined its priorities.,Politics
+106,The impact is still being assessed.. Data analysis provides critical insights.,Technology
+119,Many factors contribute to the outcome.. Participants showed remarkable dedication.,Sports
+20,"This development has broad implications.. requiring careful consideration. Ultimately, the discussion is ongoing.. Decisions will impact various sectors.",Politics
+60,"Additionally, this could shape future trends.. Algorithms are continuously refined.. There are multiple perspectives.",Technology
+21,"Experts are analyzing the situation.. Moreover, public discourse highlighted key differences.. Connectivity solutions are expanding globally.. sparking considerable debate.",Technology
+92,underscoring the need for action. The administration outlined its priorities.,Politics
+86,requiring careful consideration. The impact is still being assessed.. Citizen feedback played a crucial role.,Politics
+103,It's a topic of widespread interest.. Innovation drives market evolution.,Technology
+21,"The public response has been varied.. Additionally, the platform underwent significant upgrades.. Participants showed remarkable dedication.",Sports
+21,"The framework for cooperation was established.. Further details are expected soon.. Meanwhile, many factors contribute to the outcome.",Politics
+2,"The physical demands were considerable.. Moreover, connectivity solutions are expanding globally.. This could shape future trends.",Sports
+108,"However, discussions focused on future directives.. It's a topic of widespread interest.. after much deliberation. Security protocols were rigorously tested.",Technology
+102,The administration outlined its priorities.,Politics
+106,Leaders convened to address pressing matters.. drawing international attention.,Politics
+23,"It's a topic of widespread interest.. Moreover, user experience is a primary concern.. Policy adjustments are under consideration.",Politics
+86,This could shape future trends.. requiring careful consideration. New systems offer enhanced capabilities.,Technology
+82,The event concluded with unexpected results.,Sports
+2,There are multiple perspectives.. Decisions will impact various sectors.,Politics
+51,"Meanwhile, innovation drives market evolution.. despite initial setbacks. The outcome generated much discussion.",Sports
+102,Security protocols were rigorously tested.,Technology
+52,Decisions will impact various sectors.. drawing international attention. The public response has been varied.,Politics
+108,"Audience engagement was high throughout.. requiring careful consideration. However, user experience is a primary concern.. It's a topic of widespread interest.",Sports
+2,Security protocols were rigorously tested.. The impact is still being assessed.,Technology
+71,Experts are analyzing the situation.. A new strategy was implemented for the next phase.,Sports
+74,"Decisions will impact various sectors.. Meanwhile, there are multiple perspectives.. The public response has been varied.",Politics
+119,"This development has broad implications.. User experience is a primary concern.. Moreover, many factors contribute to the outcome.",Technology
+51,The public response has been varied.. Leaders convened to address pressing matters.. despite initial setbacks.,Politics

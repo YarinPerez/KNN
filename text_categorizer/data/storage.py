@@ -1,11 +1,13 @@
-import pandas as pd
-import numpy as np
-import joblib
 import json
 from pathlib import Path
 from typing import Any
 
+import joblib
+import numpy as np
+import pandas as pd
+
 from text_categorizer.utils.exceptions import DataError
+
 
 def save_dataframe(df: pd.DataFrame, filepath: Path):
     """
@@ -16,6 +18,7 @@ def save_dataframe(df: pd.DataFrame, filepath: Path):
         df.to_csv(filepath, index=False)
     except Exception as e:
         raise DataError(f"Error saving DataFrame to {filepath}: {e}")
+
 
 def load_dataframe(filepath: Path) -> pd.DataFrame:
     """
@@ -28,6 +31,7 @@ def load_dataframe(filepath: Path) -> pd.DataFrame:
     except Exception as e:
         raise DataError(f"Error loading DataFrame from {filepath}: {e}")
 
+
 def save_numpy_array(array: np.ndarray, filepath: Path):
     """
     Saves a NumPy array to a .npy file.
@@ -37,6 +41,7 @@ def save_numpy_array(array: np.ndarray, filepath: Path):
         np.save(filepath, array)
     except Exception as e:
         raise DataError(f"Error saving NumPy array to {filepath}: {e}")
+
 
 def load_numpy_array(filepath: Path) -> np.ndarray:
     """
@@ -49,6 +54,7 @@ def load_numpy_array(filepath: Path) -> np.ndarray:
     except Exception as e:
         raise DataError(f"Error loading NumPy array from {filepath}: {e}")
 
+
 def save_model(model: Any, filepath: Path):
     """
     Saves a trained model using joblib.
@@ -58,6 +64,7 @@ def save_model(model: Any, filepath: Path):
         joblib.dump(model, filepath)
     except Exception as e:
         raise DataError(f"Error saving model to {filepath}: {e}")
+
 
 def load_model(filepath: Path) -> Any:
     """
@@ -70,16 +77,18 @@ def load_model(filepath: Path) -> Any:
     except Exception as e:
         raise DataError(f"Error loading model from {filepath}: {e}")
 
+
 def save_json(data: dict, filepath: Path):
     """
     Saves a dictionary to a JSON file.
     """
     try:
         filepath.parent.mkdir(parents=True, exist_ok=True)
-        with open(filepath, 'w') as f:
+        with open(filepath, "w") as f:
             json.dump(data, f, indent=2)
     except Exception as e:
         raise DataError(f"Error saving JSON to {filepath}: {e}")
+
 
 def load_json(filepath: Path) -> dict:
     """
@@ -88,7 +97,7 @@ def load_json(filepath: Path) -> dict:
     if not filepath.exists():
         raise FileNotFoundError(f"JSON file not found: {filepath}")
     try:
-        with open(filepath, 'r') as f:
+        with open(filepath, "r") as f:
             return json.load(f)
     except Exception as e:
         raise DataError(f"Error loading JSON from {filepath}: {e}")

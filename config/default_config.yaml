@@ -20,7 +20,7 @@ preprocessing:
 vectorization:
   method: "tfidf"
   tfidf:
-    max_features: 300
+    max_features: 1000
     ngram_range: [1, 2]
     min_df: 1
     max_df: 0.9

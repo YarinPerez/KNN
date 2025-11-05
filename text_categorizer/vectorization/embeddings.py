@@ -1,13 +1,16 @@
 from typing import List
+
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
 from text_categorizer.utils.exceptions import VectorizationError
 
+
 class SentenceEmbeddingsVectorizer:
     """
     A wrapper for SentenceTransformer models to generate sentence embeddings.
     """
+
     def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
         try:
             self.model = SentenceTransformer(model_name)
@@ -29,7 +32,7 @@ class SentenceEmbeddingsVectorizer:
         """
         if not isinstance(sentences, list) or not all(isinstance(s, str) for s in sentences):
             raise VectorizationError("Input for sentence embedding must be a list of strings.")
-        
+
         try:
             embeddings = self.model.encode(sentences)
             return np.array(embeddings)

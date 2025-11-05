@@ -1,8 +1,10 @@
+from typing import Any, Dict, Tuple
+
 import numpy as np
 from sklearn.neighbors import KNeighborsClassifier
-from typing import Dict, Any, Tuple
 
 from text_categorizer.utils.exceptions import ModelError
+
 
 def train_knn(X_train: np.ndarray, y_train: np.ndarray, config: Dict[str, Any]) -> KNeighborsClassifier:
     """
@@ -38,6 +40,7 @@ def train_knn(X_train: np.ndarray, y_train: np.ndarray, config: Dict[str, Any]) 
 
     except Exception as e:
         raise ModelError(f"Error during KNN training: {e}")
+
 
 def predict_knn(model: KNeighborsClassifier, X_test: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     """

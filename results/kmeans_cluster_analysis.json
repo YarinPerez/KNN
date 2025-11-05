@@ -1,0 +1,45 @@
+{
+  "top_features": {
+    "0": [
+      "was implemented",
+      "strategy",
+      "strategy was",
+      "the next",
+      "implemented for",
+      "phase",
+      "next",
+      "new strategy",
+      "next phase",
+      "for the"
+    ],
+    "1": [
+      "analysis provides",
+      "analysis",
+      "insights",
+      "provides",
+      "critical insights",
+      "data analysis",
+      "provides critical",
+      "critical",
+      "data",
+      "insights many"
+    ],
+    "2": [
+      "are",
+      "were",
+      "analyzing",
+      "are analyzing",
+      "the situation",
+      "experts",
+      "situation",
+      "experts are",
+      "analyzing the",
+      "impact"
+    ]
+  },
+  "cluster_sizes": {
+    "0": 10,
+    "1": 7,
+    "2": 283
+  }
+}

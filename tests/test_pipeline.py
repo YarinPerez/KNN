@@ -1,9 +1,9 @@
-import pytest
-from pathlib import Path
-import pandas as pd
-import numpy as np
 import json
-import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
 
 # Assuming run_pipeline.py is in the scripts directory
 from scripts.run_pipeline import main
@@ -19,6 +19,7 @@ PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
 VECTORS_DIR = PROJECT_ROOT / "data" / "vectors"
 RESULTS_DIR = PROJECT_ROOT / "data" / "results"
 LOGS_DIR = PROJECT_ROOT / "logs"
+
 
 @pytest.fixture(scope="module", autouse=True)
 def setup_and_teardown_pipeline_test():
@@ -41,20 +42,24 @@ def setup_and_teardown_pipeline_test():
     print("\nCleaning up generated files...")
     for path in [PROCESSED_DIR, VECTORS_DIR, RESULTS_DIR, LOGS_DIR]:
         if path.exists():
-                            for item in path.iterdir():
-                                if item.is_file():
-                                    try:
-                                        item.unlink()
-                                    except PermissionError as e:
-                                        print(f"Warning: Could not delete {item} due to permission error: {e}")            # Only remove directory if it's empty or if we want to remove it even if not empty
-            # For now, just remove files, keep dirs for next runs if needed
+            for item in path.iterdir():
+                if item.is_file():
+                    try:
+                        item.unlink()
+                    except PermissionError as e:
+                        print(
+                            f"Warning: Could not delete {item} due to permission error: {e}"
+                        )  # Only remove directory if it's empty or if we want to remove it even if not empty
+        # For now, just remove files, keep dirs for next runs if needed
+
 
 def test_full_pipeline_execution():
     # Run the main pipeline function
     # We need to simulate command line arguments
     import sys
+
     sys.argv = ["run_pipeline.py", "--config", str(CONFIG_PATH)]
-    
+
     try:
         main()
     except Exception as e:
@@ -96,11 +101,11 @@ def test_full_pipeline_execution():
     vectors = np.load(VECTORS_DIR / "vectors.npy")
     assert vectors.shape[0] == len(df_preprocessed)
 
-    with open(RESULTS_DIR / "kmeans_metrics.json", 'r') as f:
+    with open(RESULTS_DIR / "kmeans_metrics.json", "r") as f:
         kmeans_metrics = json.load(f)
     assert "purity" in kmeans_metrics
 
-    with open(RESULTS_DIR / "knn_metrics.json", 'r') as f:
+    with open(RESULTS_DIR / "knn_metrics.json", "r") as f:
         knn_metrics = json.load(f)
     assert "accuracy" in knn_metrics
 
